@@ -250,6 +250,29 @@ section{position:relative;padding:120px 0}
 .cat-grid.in-view .cat{animation:riseIn 1.2s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*110ms + 150ms)}
 .footer-grid.in-view .hours-row{animation:slideRow 1s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*70ms + 250ms)}
 .footer-grid.in-view .social-row a{animation:riseIn 1s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*100ms + 700ms)}
+
+/* ===== Riflesso morbido sui pulsanti principali ===== */
+.btn-primary,.brand-cta{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after,.brand-cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,246,230,.26) 46%,rgba(255,246,230,.34) 50%,rgba(255,246,230,.26) 54%,transparent 70%);
+  transform:translateX(-130%);opacity:0}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn-primary:hover::after,.brand-cta:hover::after{opacity:1;transform:translateX(130%);transition:transform 1.6s cubic-bezier(.45,0,.2,1),opacity .4s ease}
+}
+
+/* ===== Pulsante WhatsApp fluttuante ===== */
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;
+  width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--accent-deep);color:var(--ivory);border:1px solid rgba(252,249,242,.35);
+  box-shadow:0 14px 28px -14px rgba(74,64,52,.6),0 0 0 1px rgba(110,94,75,.25);
+  -webkit-tap-highlight-color:transparent;
+  animation:waIn 1.2s var(--ease-out) 2.8s backwards;
+  transition:transform .6s var(--ease-out),background .4s var(--ease-out),box-shadow .5s}
+.wa-float svg{width:24px;height:24px}
+.wa-float:hover{background:var(--ink);transform:translateY(-3px);box-shadow:0 18px 30px -14px rgba(74,64,52,.7),0 0 0 1px rgba(74,64,52,.3)}
+.wa-float:active{transform:translateY(0) scale(.94);transition-duration:.18s}
+@keyframes waIn{from{opacity:0;translate:0 16px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+@media (max-width:560px){.wa-float{width:46px;height:46px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.wa-float svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -463,6 +486,10 @@ section{position:relative;padding:120px 0}
     </div>
   </footer>
 </main>
+
+<a class="wa-float" href="https://wa.me/393519917736" target="_blank" rel="noopener noreferrer" aria-label="Scrivici su WhatsApp (si apre in una nuova scheda)" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.600-4.700A8.500 8.500 0 1 1 8 19.600L3 21Z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1.200-1.400-2-1-.9.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.9-1-2L9 9.500Z"/></svg>
+</a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
