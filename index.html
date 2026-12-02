@@ -3,9 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Centro di Estetica Avanzata Nirvana — Bari</title>
-<meta name="description" content="Centro di Estetica Avanzata Nirvana a Bari: unghie, depilazione, viso, massaggio e corpo. Dove la bellezza incontra l’equilibrio.">
+<title>Centro di Estetica Avanzata Nirvana | Estetica Avanzata a Bari</title>
+<meta name="description" content="Centro di Estetica Avanzata Nirvana a Bari, in Via Emanuele De Deo 40: trattamenti viso, corpo e benessere, prenotazione online o telefonica e parcheggio convenzionato gratuito per i clienti.">
+<meta name="theme-color" content="#F6EFE2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Centro di Estetica Avanzata Nirvana">
+<meta property="og:title" content="Centro di Estetica Avanzata Nirvana | Estetica Avanzata a Bari">
+<meta property="og:description" content="Trattamenti viso, corpo e benessere a Bari, in Via Emanuele De Deo 40. Prenota online o su WhatsApp: parcheggio convenzionato gratuito per i clienti.">
+<!-- Dopo la pubblicazione, decommenta e inserisci l'indirizzo reale del sito (anche per l'anteprima social):
+<meta property="og:url" content="https://IL-TUO-DOMINIO.it/">
+<link rel="canonical" href="https://IL-TUO-DOMINIO.it/"> -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Centro di Estetica Avanzata Nirvana | Estetica Avanzata a Bari">
+<meta name="twitter:description" content="Trattamenti viso, corpo e benessere a Bari, in Via Emanuele De Deo 40.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 12C36 30 36 56 50 72 64 56 64 30 50 12ZM50 74C30 70 18 54 20 36 34 42 46 54 50 74ZM50 74C70 70 82 54 80 36 66 42 54 54 50 74Z' fill='none' stroke='%236E5E4B' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="dns-prefetch" href="https://tile.openstreetmap.org">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -792,6 +806,112 @@ section{padding:92px 0}
 .review-card,.cat{will-change:auto}
 .cat.is-active{will-change:transform}
 @media (prefers-reduced-motion:reduce){.hero-title,.hero-fade,.cat .cat-arrow::after,.wa-float::before{animation:none}}
+
+/* ===== V17: mappa premium — cornice luxury, toni caldi, comparsa fluida ===== */
+.map-frame{position:relative;flex:1 1 auto;display:flex;min-height:360px;padding:9px;border-radius:26px;
+  background:linear-gradient(155deg,#FFFBF1 0%,#F6EAD0 52%,#EBD9B3 100%);
+  border:1px solid rgba(201,164,96,.75);
+  box-shadow:0 34px 60px -38px rgba(79,66,53,.6),0 12px 24px -18px rgba(79,66,53,.35),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.35)}
+.map-frame::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#F3E2AE,#D8B972);box-shadow:0 0 10px rgba(235,213,154,.85);z-index:2}
+.footer-right .map-frame .map-box{flex:1 1 auto;height:auto;min-height:0;margin:0;border-radius:18px;border:1px solid rgba(179,143,79,.5);overflow:hidden;background:#EFE4CC;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.map-box::after{content:"";position:absolute;inset:0;z-index:450;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 38px rgba(120,90,45,.18),inset 0 0 0 1px rgba(255,248,230,.5)}
+.map-box .leaflet-tile-pane{filter:sepia(.4) saturate(.78) contrast(.95) brightness(1.05) hue-rotate(-6deg)}
+.map-pin{background:linear-gradient(145deg,#D8B972,#A98648);border:3px solid #FFFBF1;box-shadow:0 0 0 1px rgba(138,106,60,.8),0 8px 16px rgba(74,64,52,.38),0 0 0 9px rgba(216,185,114,.22)}
+.map-chip{left:14px;bottom:14px;padding:10px 18px;border-radius:999px;font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#5A4430;
+  background:linear-gradient(160deg,rgba(255,251,241,.94),rgba(246,234,208,.9));border:1px solid rgba(201,164,96,.9);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 22px -14px rgba(79,66,53,.6),inset 0 1px 0 #fff;
+  transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1),color .4s,border-color .4s}
+.map-chip:hover{background:linear-gradient(160deg,#FFFFFF,#FBF2DE);color:#8A5F1E;border-color:#B38F4F;transform:translateY(-2px);box-shadow:0 16px 26px -14px rgba(79,66,53,.65),inset 0 1px 0 #fff}
+.map-box .leaflet-bar{border:1px solid rgba(201,164,96,.8);border-radius:12px;box-shadow:0 10px 20px -12px rgba(79,66,53,.5);overflow:hidden}
+.map-box .leaflet-bar a{background:#FFFBF1;color:#5A4430;border-bottom:1px solid rgba(201,164,96,.45)}
+.map-box .leaflet-bar a:hover{background:#F6EAD0;color:#8A5F1E}
+.map-box .leaflet-control-attribution{background:rgba(252,249,242,.82);color:#6B5A44;font-size:10px}
+.map-box .leaflet-control-attribution a{color:#8A6A36}
+/* comparsa: dissolvenza + sollevamento morbido (solo opacity/transform, nessuna scala sulla mappa per non sfocare i tasselli) */
+.map-frame{opacity:0;transform:translate3d(0,34px,0);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.3s cubic-bezier(.22,1,.36,1)}
+.map-frame.in{opacity:1;transform:translate3d(0,0,0)}
+.map-frame .map-box{opacity:0;transition:opacity 1.1s cubic-bezier(.22,1,.36,1) .25s}
+.map-frame.in .map-box{opacity:1}
+.map-frame.in{transition-delay:0s}
+@media (max-width:900px){.map-frame{flex:none;height:340px;min-height:0}.footer-right .map-box{height:auto}}
+@media (max-width:560px){.map-frame{height:300px;padding:7px;border-radius:22px}.footer-right .map-frame .map-box{border-radius:16px}.map-chip{left:10px;bottom:10px;padding:9px 14px;font-size:.7rem;letter-spacing:.1em}}
+@media (prefers-reduced-motion:reduce){.map-frame,.map-frame .map-box{opacity:1;transform:none;transition:none}}
+
+/* ===== V19: dettaglio profilo nelle schede social ===== */
+.social-row a.soc-card{min-height:84px;height:100%}
+.soc-text{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;text-align:left}
+.soc-handle{font-family:var(--sans);font-size:.76rem;font-weight:400;line-height:1.35;letter-spacing:.02em;color:#6B5740;overflow-wrap:anywhere;text-wrap:balance}
+.social-row a.soc-card:hover .soc-handle{color:#8A5F1E}
+@media (max-width:560px){.social-row a.soc-card{min-height:92px}.soc-handle{font-size:.7rem;letter-spacing:.01em}}
+@media (max-width:380px){.social-final .social-row{grid-template-columns:1fr;max-width:340px;margin:0 auto}}
+
+/* ===== V20: pulsanti d'azione — editorial luxury: angoli composti, champagne/sabbia, tilt 3D + riflesso ===== */
+:root{--bt-a:#FBF1D9;--bt-b:#F1E1BF;--bt-c:#E6D1A4;--bt-edge:rgba(160,125,65,.7);--bt-edge-hi:#A98648;--bt-ink:#4F3C2A;--bt-ease:cubic-bezier(.22,1,.36,1)}
+.btn,.btn-primary,.btn-ghost,.brand-cta,.map-chip{
+  border-radius:6px;position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(160deg,var(--bt-a) 0%,var(--bt-b) 55%,var(--bt-c) 100%);
+  color:var(--bt-ink);border:1px solid var(--bt-edge);
+  -webkit-backdrop-filter:none;backdrop-filter:none;text-transform:none;
+  box-shadow:0 14px 26px -18px rgba(95,72,40,.55),0 2px 6px -2px rgba(95,72,40,.16),inset 0 1px 0 rgba(255,255,255,.85);
+  transform:perspective(800px) translate3d(0,0,0) rotateX(0) rotateY(0);transform-origin:50% 60%;
+  transition:transform .75s var(--bt-ease),box-shadow .75s var(--bt-ease),border-color .5s ease,color .4s ease,background-color .5s ease}
+.btn-ghost{background:linear-gradient(160deg,#FFFAEE 0%,#F7ECD3 55%,#EEDDB8 100%)}
+.brand-cta{border-radius:5px}
+.map-chip{border-radius:6px;letter-spacing:.14em}
+/* riflesso: fascia di luce morbida che attraversa il pulsante */
+.btn::after,.btn-primary::after,.btn-ghost::after,.brand-cta::after,.map-chip::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.5) 47%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.5) 53%,transparent 68%);
+  opacity:0;transform:translate3d(-130%,0,0);transition:none}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover,.btn-primary:hover,.btn-ghost:hover,.brand-cta:hover,.map-chip:hover{
+    background:linear-gradient(160deg,#FFFDF5 0%,#F7EAD0 55%,#EBD8AE 100%);
+    color:#3F2F20;border-color:var(--bt-edge-hi);will-change:transform;
+    transform:perspective(800px) translate3d(0,-3px,0) rotateX(3deg) rotateY(-2deg);
+    box-shadow:0 24px 36px -20px rgba(95,72,40,.55),0 6px 12px -4px rgba(95,72,40,.18),inset 0 1px 0 #fff}
+  .btn-ghost:hover{background:linear-gradient(160deg,#FFFFFF 0%,#FAF1DB 55%,#F0E0BC 100%)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .btn:hover::after,.btn-primary:hover::after,.btn-ghost:hover::after,.brand-cta:hover::after,.map-chip:hover::after{
+    opacity:1;transform:translate3d(130%,0,0);transition:transform 1.4s cubic-bezier(.45,0,.2,1),opacity .35s ease}
+}
+/* tocco / pressione: avvallamento sobrio, nessun tilt persistente */
+.btn:active,.btn-primary:active,.btn-ghost:active,.brand-cta:active,.map-chip:active{
+  transform:perspective(800px) translate3d(0,0,0) scale(.985);transition-duration:.18s;
+  box-shadow:0 8px 14px -10px rgba(95,72,40,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-ghost:focus-visible,.brand-cta:focus-visible,.map-chip:focus-visible{outline:2px solid var(--bt-edge-hi);outline-offset:3px}
+/* movimento ridotto: solo cambio colore, nessun tilt/sollevamento/riflesso */
+@media (prefers-reduced-motion:reduce){
+  .btn,.btn-primary,.btn-ghost,.brand-cta,.map-chip,
+  .btn:hover,.btn-primary:hover,.btn-ghost:hover,.brand-cta:hover,.map-chip:hover,
+  .btn:active,.btn-primary:active,.btn-ghost:active,.brand-cta:active,.map-chip:active{transform:none;transition:background-color .3s,color .3s,border-color .3s}
+  .btn::after,.btn-primary::after,.btn-ghost::after,.brand-cta::after,.map-chip::after{display:none}
+}
+
+/* ===== V21: sottotitolo "Prenota" con lo stesso stile degli altri sottotitoli editoriali ===== */
+.contact .section-head .lede{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:inherit;letter-spacing:normal;color:var(--ink-soft);margin-top:8px;max-width:none}
+
+/* ===== V22: tipografia sezione "Prenota" — sans pulito, tracking contenuto, numeri armoniosi ===== */
+.contact-card h3{font-family:var(--sans);font-weight:500;font-size:clamp(1.08rem,1.5vw,1.2rem);text-transform:none;letter-spacing:.015em;line-height:1.3}
+.contact-card .num{font-family:var(--sans);font-weight:300;font-size:clamp(1.55rem,2.6vw,1.95rem);letter-spacing:.045em;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.tw-cta{font-family:var(--sans);font-weight:500;font-size:clamp(1rem,1.5vw,1.12rem);text-transform:none;letter-spacing:.02em;line-height:1.4}
+@media (max-width:560px){.contact-card h3{font-size:1.08rem}.contact-card .num{font-size:1.6rem}.tw-cta{font-size:1rem;letter-spacing:.015em}}
+
+/* ===== V23: contrasto tipografico — etichette sans leggere, numeri serif editoriale ===== */
+.contact-card h3{font-family:var(--sans);font-weight:500;font-size:clamp(.95rem,1.3vw,1.04rem);text-transform:none;letter-spacing:.05em;line-height:1.35}
+.tw-cta{font-family:var(--sans);font-weight:400;font-size:clamp(.95rem,1.3vw,1.04rem);text-transform:none;letter-spacing:.06em;line-height:1.4}
+.contact-card .num{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,2.7vw,2.05rem);letter-spacing:.02em;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;font-optical-sizing:auto}
+@media (max-width:560px){.contact-card h3{font-size:.95rem}.tw-cta{font-size:.92rem;letter-spacing:.05em}.contact-card .num{font-size:1.65rem}}
+
+/* ===== V24: etichette sans maiuscole sobrie + numeri serif sottili ed editoriali ===== */
+.contact-card h3{font-family:var(--sans);font-weight:500;font-size:clamp(.74rem,1vw,.82rem);text-transform:uppercase;letter-spacing:.17em;padding-left:.17em;line-height:1.4}
+.tw-cta{font-family:var(--sans);font-weight:500;font-size:clamp(.76rem,1.05vw,.84rem);text-transform:uppercase;letter-spacing:.17em;padding-left:.17em;line-height:1.4}
+.contact-card .num{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,3vw,2.3rem);letter-spacing:.03em;line-height:1.05;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+@media (max-width:560px){.contact-card h3{font-size:.74rem;letter-spacing:.15em;padding-left:.15em}.tw-cta{font-size:.74rem;letter-spacing:.14em;padding-left:.14em}.contact-card .num{font-size:1.9rem}}
+
+/* ===== V25: numeri ripristinati come prima dell'ultima modifica (Fraunces sottile) ===== */
+.contact-card .num{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,2.7vw,2.05rem);letter-spacing:.02em;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;font-optical-sizing:auto}
+@media (max-width:560px){.contact-card .num{font-size:1.65rem}}
 </style>
 </head>
 <body>
@@ -962,13 +1082,13 @@ section{padding:92px 0}
       </div>
       <div class="contact-grid reveal d1">
         <a href="tel:+393519917736" class="contact-card" data-press>
-          <span class="ic-ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg></span>
+          <span class="ic-ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg></span>
           <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg>
           <h3>Chiamaci direttamente</h3>
           <span class="num">351 991 7736</span>
         </a>
         <a href="https://wa.me/393519917736" target="_blank" rel="noopener noreferrer" class="contact-card" data-press>
-          <span class="ic-ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.600-4.700A8.500 8.500 0 1 1 8 19.600L3 21Z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1.200-1.400-2-1-.9.800c-.9-.4-1.700-1.200-2.100-2.100l.8-.9-1-2L9 9.500Z"/></svg></span>
+          <span class="ic-ring"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21Z"/><path d="M9.03 8.12c-.54.54-.68 1.35-.27 2.16a11.21 11.21 0 0 0 4.59 4.59c.81.41 1.62.27 2.16-.27l.68-.81c.27-.27.27-.68 0-.94l-1.62-1.22c-.27-.14-.68-.14-.94.14l-.41.41a5.94 5.94 0 0 1-2.29-2.29l.41-.41c.27-.27.27-.68.14-.94L10.62 8.2c-.27-.27-.68-.27-.94 0l-.65.5Z"/></svg></span>
           <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500"/></svg>
           <h3>Scrivici su WhatsApp</h3>
           <span class="num">351 991 7736</span>
@@ -993,8 +1113,8 @@ section{padding:92px 0}
             <div class="hours">
               <h4>Orari di apertura</h4>
               <div class="hours-row"><span>Lunedì</span><span>09:00 – 16:30</span></div>
-              <div class="hours-row"><span>Martedì</span><span>09:00 – 16:30</span></div>
-              <div class="hours-row"><span>Mercoledì</span><span>09:00 – 16:30</span></div>
+              <div class="hours-row"><span>Martedì</span><span>09:00 – 19:00</span></div>
+              <div class="hours-row"><span>Mercoledì</span><span>09:00 – 19:00</span></div>
               <div class="hours-row"><span>Giovedì</span><span>09:00 – 16:30</span></div>
               <div class="hours-row"><span>Venerdì</span><span>09:00 – 16:30</span></div>
               <div class="hours-row"><span>Sabato</span><span>09:00 – 14:00</span></div>
@@ -1012,7 +1132,9 @@ section{padding:92px 0}
         </div>
 
         <div class="footer-block footer-right">
-          <div class="map-box" id="map" role="region" aria-label="Mappa interattiva: Via Emanuele De Deo 40, Bari"><a class="map-chip" href="https://maps.app.goo.gl/A7tWbSWwvg8R1m7s7?g_st=iw" target="_blank" rel="noopener noreferrer">Apri in Google Maps</a></div>
+          <div class="map-frame" id="mapFrame">
+            <div class="map-box" id="map" role="region" aria-label="Mappa interattiva: Via Emanuele De Deo 40, Bari"><a class="map-chip" href="https://maps.app.goo.gl/A7tWbSWwvg8R1m7s7?g_st=iw" target="_blank" rel="noopener noreferrer">Apri in Google Maps</a></div>
+          </div>
           <div class="parking-card">
             <span class="pk-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18.500V5.500h4.200a3.900 3.900 0 0 1 0 7.800H9"/></svg></span>
             <p class="pk-text">Grazie alla convenzione tra il Centro di Estetica Nirvana e il <strong>Garage Lattanzio 2</strong>, il parcheggio è gratuito per i clienti Nirvana.</p>
@@ -1026,11 +1148,11 @@ section{padding:92px 0}
         <div class="social-row">
           <a class="soc-card" href="https://www.instagram.com/centroesteticanirvana" target="_blank" rel="noopener noreferrer" aria-label="Instagram @centroesteticanirvana">
             <span class="soc-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.800"/><circle cx="17.100" cy="6.900" r=".9" fill="currentColor"/></svg></span>
-            <span class="soc-name">Instagram</span>
+            <span class="soc-text"><span class="soc-name">Instagram</span><span class="soc-handle">@centroesteticanirvana</span></span>
           </a>
           <a class="soc-card" href="https://www.facebook.com/p/Centro-Estetica-Avanzata-Nirvana-Bari-61583621380999/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <span class="soc-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M13.200 20.400v-6.600h2.200l.4-2.600h-2.600V9.600c0-.8.4-1.300 1.400-1.300h1.300V6.200c-.4-.1-1.100-.2-2-.2-2 0-3.300 1.200-3.300 3.400v1.800H8.400v2.600h2.200v6.600"/></svg></span>
-            <span class="soc-name">Facebook</span>
+            <span class="soc-text"><span class="soc-name">Facebook</span><span class="soc-handle">Centro Estetica Avanzata Nirvana Bari</span></span>
           </a>
         </div>
       </div>
@@ -1086,14 +1208,22 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* mappa interattiva (OpenStreetMap) */
 if(window.L){
   const pos=[41.1147127,16.8764077];
+  const REDUCE_MAP=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const map=L.map('map',{center:pos,zoom:16,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
   if('ResizeObserver' in window)new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('map'));
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'}).addTo(map);
   L.marker(pos,{icon:L.divIcon({className:'',html:'<div class="map-pin"></div>',iconSize:[20,20],iconAnchor:[10,10]}),title:'Centro di Estetica Avanzata Nirvana'}).addTo(map);
   const box=document.getElementById('map');
+  const mf=document.getElementById('mapFrame');
+  if(mf){
+    const done=()=>{mf.classList.add('in');setTimeout(()=>map.invalidateSize(),1300)};
+    if(REDUCE_MAP||!('IntersectionObserver' in window))done();
+    else new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();done()}},{threshold:.2,rootMargin:'0px 0px -6% 0px'}).observe(mf);
+  }
   box.addEventListener('click',()=>map.scrollWheelZoom.enable());
   box.addEventListener('mouseleave',()=>map.scrollWheelZoom.disable());
 }else{
+  document.getElementById('mapFrame').classList.add('in');
   document.getElementById('map').innerHTML='<p style="padding:24px;font-size:.92rem;color:var(--ink-soft)">Mappa non disponibile: <a href="https://maps.app.goo.gl/A7tWbSWwvg8R1m7s7?g_st=iw" target="_blank" rel="noopener noreferrer" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-deep)">apri la posizione su Google Maps</a>.</p>';
 }
 
@@ -1221,14 +1351,16 @@ if(!REDUCE){
   const sec=document.getElementById('contatti');
   const paths=[...sec.querySelectorAll('.contact-card .ic path')];
   if(!REDUCE){
-    paths.forEach(pt=>{const l=pt.getTotalLength();pt.style.strokeDasharray=l;pt.style.strokeDashoffset=l});
+    /* tratti disegnati a mano in sequenza: partono da zero e arrivano in fondo senza tagli */
+    paths.forEach(pt=>{const l=Math.ceil(pt.getTotalLength())+1;pt.style.strokeDasharray=l;pt.style.strokeDashoffset=l});
     new IntersectionObserver((es,ob)=>{
       if(!es[0].isIntersecting)return;ob.disconnect();
       let d=.2;
       paths.forEach(pt=>{
         pt.style.transition=`stroke-dashoffset 1.9s cubic-bezier(.65,0,.35,1) ${d.toFixed(2)}s`;
-        pt.style.strokeDashoffset=0;d+=.3;
-        setTimeout(()=>{pt.style.strokeDasharray='none'},(d+2.1)*1000);
+        pt.style.strokeDashoffset=0;
+        setTimeout(()=>{pt.style.strokeDasharray='none';pt.style.transition=''},(d+1.9+.15)*1000);
+        d+=.3;
       });
     },{threshold:.3}).observe(sec);
   }
