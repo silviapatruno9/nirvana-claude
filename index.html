@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add("js")</script>
 <title>Centro di Estetica Avanzata Nirvana | Estetica Avanzata a Bari</title>
 <meta name="description" content="Centro di Estetica Avanzata Nirvana a Bari, in Via Emanuele De Deo 40: trattamenti viso, corpo e benessere, prenotazione online o telefonica e parcheggio convenzionato gratuito per i clienti.">
 <meta name="theme-color" content="#F6EFE2">
@@ -2115,6 +2116,22 @@ section[id],footer[id],[id="seguici"]{scroll-margin-top:84px}
 @media (max-width:760px){section[id],footer[id],[id="seguici"]{scroll-margin-top:72px}}
 /* i pulsanti premuti non cambiano dimensione d'ingombro */
 .btn,.brand-cta,.map-chip,.m-act,.book-opt,.tx-tab,.tx-acc-btn{backface-visibility:hidden}
+
+/* ===== V66: nessun flash all'apertura — stati iniziali già nel CSS, fallback di sicurezza ===== */
+html{background:#D2BFAD}
+body{background:#F1E8DD}
+.hero{background-color:#D2BFAD}
+/* logo e titolo nascosti finché lo script non prepara l'animazione (solo se JavaScript è attivo);
+   l'animazione "both" li tiene invisibili e, se lo script tarda, li mostra comunque dopo 2.6 s */
+@keyframes jsSafe{from{opacity:0}to{opacity:1}}
+.js .logo-mark:not(.started){animation:jsSafe .8s ease 2.6s both!important}
+/* il titolo ha opacità fissata altrove: lo si nasconde con un ritaglio animabile */
+@keyframes jsSafeClip{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-40% -10% -40% -10%)}}
+.js .hero-title:not([data-split]){animation:jsSafeClip .01s linear 2.6s both!important}
+/* navigazione: comparsa morbida insieme allo sfondo */
+@keyframes navIn{from{opacity:0;transform:translate3d(0,-6px,0)}to{opacity:1;transform:none}}
+.js header.top-bar .wrap{animation:navIn 1s cubic-bezier(.22,1,.36,1) .35s backwards}
+@media (prefers-reduced-motion:reduce){.js header.top-bar .wrap{animation:none}}
 </style>
 </head>
 <body>
@@ -2695,7 +2712,7 @@ section[id],footer[id],[id="seguici"]{scroll-margin-top:84px}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" id="leafletJs" defer></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
@@ -2711,6 +2728,7 @@ parts.forEach(el=>{
   el.style.strokeDasharray=len;el.style.strokeDashoffset=len;
 });
 logo.getBoundingClientRect();
+logo.classList.add('started');
 let t=.1;
 parts.forEach(el=>{
   el.style.transition=`stroke-dashoffset 1.5s cubic-bezier(.22,.61,.16,1) ${t}s, fill 1.4s ease`;
@@ -2725,6 +2743,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* mappa interattiva (OpenStreetMap) */
+const initMap=()=>{
 if(window.L){
   const pos=[41.1147127,16.8764077];
   const REDUCE_MAP=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2745,6 +2764,8 @@ if(window.L){
   document.getElementById('mapFrame').classList.add('in');
   document.getElementById('map').innerHTML='<p style="padding:24px;font-size:.92rem;color:var(--ink-soft)">Mappa non disponibile: <a href="https://maps.app.goo.gl/A7tWbSWwvg8R1m7s7?g_st=iw" target="_blank" rel="noopener noreferrer" style="color:var(--accent-deep);border-bottom:1px solid var(--accent-deep)">apri la posizione su Google Maps</a>.</p>';
 }
+};
+{const lj=document.getElementById('leafletJs');if(window.L)initMap();else if(lj){lj.addEventListener('load',initMap,{once:true});lj.addEventListener('error',initMap,{once:true})}else initMap()}
 
 /* riquadri trattamenti: tilt 3D morbido */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
