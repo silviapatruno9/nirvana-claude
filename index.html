@@ -2103,6 +2103,18 @@ header.top-bar.show .nav-ink{background:linear-gradient(90deg,rgba(176,138,85,0)
 #trattamenti,.tx,.tx-panel{max-width:100%;min-width:0}
 .book-note{max-width:660px;text-wrap:balance}
 @media (max-width:600px){.footer-bottom{font-size:.72rem;letter-spacing:.02em;padding-bottom:78px;white-space:normal}.footer-bottom span{white-space:normal}}
+
+/* ===== V65: stabilità al clic — spazio della scrollbar sempre riservato, blocco scroll senza spostamenti ===== */
+html{scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+html.lock body{overflow:hidden}
+/* niente contorni di focus al clic col mouse (restano per la tastiera) */
+:focus:not(:focus-visible){outline:none}
+/* le sezioni raggiunte dalle ancore non finiscono sotto la barra */
+section[id],footer[id],[id="seguici"]{scroll-margin-top:84px}
+@media (max-width:760px){section[id],footer[id],[id="seguici"]{scroll-margin-top:72px}}
+/* i pulsanti premuti non cambiano dimensione d'ingombro */
+.btn,.brand-cta,.map-chip,.m-act,.book-opt,.tx-tab,.tx-acc-btn{backface-visibility:hidden}
 </style>
 </head>
 <body>
@@ -3114,8 +3126,7 @@ const springLoop=(apply,{k=.075,d=.8}={})=>{
   const open=trg=>{
     clearTimeout(timer);last=trg||document.activeElement;
     modal.hidden=false;
-    const sw=window.innerWidth-document.documentElement.clientWidth;
-    document.body.style.overflow='hidden';if(sw>0)document.body.style.paddingRight=sw+'px';
+    document.documentElement.classList.add('lock');
     modal.getBoundingClientRect();
     modal.classList.add('open');
     const f=modal.querySelector('.book-opt');if(f)f.focus({preventScroll:true});
@@ -3123,7 +3134,7 @@ const springLoop=(apply,{k=.075,d=.8}={})=>{
   const close=()=>{
     if(!isOpen())return;
     modal.classList.remove('open');
-    timer=setTimeout(()=>{modal.hidden=true;document.body.style.overflow='';document.body.style.paddingRight=''},REDUCE?0:450);
+    timer=setTimeout(()=>{modal.hidden=true;document.documentElement.classList.remove('lock')},REDUCE?0:450);
     if(last&&last.focus)last.focus({preventScroll:true});
   };
   document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a)}));
